@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — VINDORIQ GROUP</title>
+  <meta name="description" content="Contactez VINDORIQ GROUP : formulaire, coordonnées et informations pour échanger sur vos projets et collaborations." />
+  <meta name="theme-color" content="#702C3B" />
+  <link rel="icon" href="assets/images/vindoriqlogo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/vindoriqlogo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { bordeaux: '#702C3B', 'bordeaux-deep': '#4C1D2A', stone: '#78716C', 'off-white': '#F5F2EA', ink: '#211D1E' }, fontFamily: { sans: ['Nunito', 'sans-serif'] } } },
+    };
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav__brand" aria-label="VINDORIQ GROUP — Accueil">
+          <img src="assets/images/vindoriqlogo.png" alt="VINDORIQ GROUP" class="nav__brand-logo" width="160" height="44" loading="eager" />
+        </a>
+        <ul class="nav__menu">
+          <li><a href="index.html" class="nav__link">Accueil</a></li>
+          <li><a href="about.html" class="nav__link">À propos</a></li>
+          <li><a href="poles.html" class="nav__link">Nos pôles</a></li>
+          <li><a href="realizations.html" class="nav__link">Nos réalisations</a></li>
+          <li><a href="innovation.html" class="nav__link">Innovation</a></li>
+          <li><a href="contact.html" class="nav__cta">Contact</a></li>
+        </ul>
+        <button class="nav__toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <button class="mobile-menu__close" aria-label="Fermer le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div class="mobile-menu__logo">
+      <img src="assets/images/vindoriqlogo.png" alt="VINDORIQ GROUP" width="160" height="44" loading="lazy" />
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="index.html" class="mobile-menu__link">Accueil</a></li>
+      <li><a href="about.html" class="mobile-menu__link">À propos</a></li>
+      <li><a href="poles.html" class="mobile-menu__link">Nos pôles</a></li>
+      <li><a href="realizations.html" class="mobile-menu__link">Nos réalisations</a></li>
+      <li><a href="innovation.html" class="mobile-menu__link">Innovation</a></li>
+      <li><a href="contact.html" class="mobile-menu__link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero" style="min-height: 48vh;" aria-labelledby="page-title">
+      <div class="container">
+        <div class="hero__inner">
+          <p class="hero__kicker" data-aos="fade-up">Contact</p>
+          <h1 id="page-title" class="hero__title" data-aos="fade-up" data-aos-delay="100">Échangeons</h1>
+          <p class="hero__desc" data-aos="fade-up" data-aos-delay="150">
+            Une question, un projet, une collaboration ? Notre équipe est à votre
+            écoute pour explorer ensemble les opportunités.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div data-aos="fade-up">
+            <span class="kicker">Formulaire</span>
+            <h2>Écrivez-nous</h2>
+            <p class="mt-16 mb-32">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+            <div id="form-success" class="form__message" role="status" aria-live="polite"></div>
+            <div id="form-error" class="form__message" role="alert" aria-live="assertive"></div>
+
+            <form id="contact-form" class="form mt-24" novalidate>
+              <div class="form__row">
+                <div class="form__group">
+                  <label for="firstname" class="form__label">Prénom <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="firstname" name="firstname" class="form__input" autocomplete="given-name" required />
+                  <span class="form__error" data-error-for="firstname"></span>
+                </div>
+                <div class="form__group">
+                  <label for="lastname" class="form__label">Nom <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="lastname" name="lastname" class="form__input" autocomplete="family-name" required />
+                  <span class="form__error" data-error-for="lastname"></span>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <div class="form__group">
+                  <label for="email" class="form__label">Adresse e-mail <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" class="form__input" autocomplete="email" required />
+                  <span class="form__error" data-error-for="email"></span>
+                </div>
+                <div class="form__group">
+                  <label for="phone" class="form__label">Téléphone <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" class="form__input" autocomplete="tel" required />
+                  <span class="form__error" data-error-for="phone"></span>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <div class="form__group">
+                  <label for="company" class="form__label">Entreprise <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="company" name="company" class="form__input" autocomplete="organization" required />
+                  <span class="form__error" data-error-for="company"></span>
+                </div>
+                <div class="form__group">
+                  <label for="pole" class="form__label">Pôle concerné <span class="req" aria-hidden="true">*</span></label>
+                  <select id="pole" name="pole" class="form__select" required>
+                    <option value="">— Sélectionner —</option>
+                    <option value="technologies">Technologies</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="industries">Industries</option>
+                    <option value="agro">Agro</option>
+                    <option value="digital">Digital</option>
+                    <option value="finance">Finance &amp; Consulting</option>
+                    <option value="academy">Academy</option>
+                    <option value="autre">Autre / Général</option>
+                  </select>
+                  <span class="form__error" data-error-for="pole"></span>
+                </div>
+              </div>
+
+              <div class="form__group">
+                <label for="subject" class="form__label">Objet du message <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="subject" name="subject" class="form__input" required />
+                <span class="form__error" data-error-for="subject"></span>
+              </div>
+
+              <div class="form__group">
+                <label for="message" class="form__label">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" class="form__textarea" required></textarea>
+                <span class="form__error" data-error-for="message"></span>
+              </div>
+
+              <div class="form__group">
+                <label class="form__checkbox">
+                  <input type="checkbox" id="consent" name="consent" required />
+                  <span>
+                    J'accepte que les informations saisies soient utilisées pour
+                    traiter ma demande de contact. <span class="req" aria-hidden="true">*</span>
+                  </span>
+                </label>
+                <span class="form__error" data-error-for="consent"></span>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn--primary">Envoyer le message</button>
+              </div>
+            </form>
+          </div>
+
+          <div data-aos="fade-left">
+            <span class="kicker">Coordonnées</span>
+            <h2>Nous joindre</h2>
+
+            <div class="mt-32">
+              <h3>E-mail</h3>
+              <p class="mt-8"><a href="mailto:contact@vindoriq.group" style="color:var(--bordeaux);font-weight:700;">contact@vindoriq.group</a></p>
+            </div>
+
+            <div class="mt-32">
+              <h3>Localisation</h3>
+              <p class="mt-8">Cameroun</p>
+            </div>
+
+            <div class="mt-32">
+              <h3>Réseaux sociaux</h3>
+              <p class="mt-8">Les liens vers nos réseaux sociaux seront communiqués prochainement.</p>
+              <div class="pole-note mt-16">
+                Contenu provisoire : cette section sera mise à jour dès que les comptes
+                officiels seront créés.
+              </div>
+            </div>
+
+            <div class="mt-32">
+              <h3>Pôles</h3>
+              <p class="mt-8">
+                Consultez la page <a href="poles.html" style="color:var(--bordeaux);font-weight:700;">Nos pôles</a>
+                pour découvrir nos sept domaines d'expertise.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/images/vindoriqlogo.png" alt="VINDORIQ GROUP" width="180" height="48" loading="lazy" />
+            <small>Building Today. Shaping Tomorrow.</small>
+          </div>
+          <p style="font-size:0.9rem;">Groupe multisectoriel camerounais en construction.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="about.html">À propos</a></li>
+            <li><a href="poles.html">Nos pôles</a></li>
+            <li><a href="realizations.html">Nos réalisations</a></li>
+            <li><a href="innovation.html">Innovation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Nos pôles</h4>
+          <ul>
+            <li><a href="poles.html#technologies">Technologies</a></li>
+            <li><a href="poles.html#engineering">Engineering</a></li>
+            <li><a href="poles.html#industries">Industries</a></li>
+            <li><a href="poles.html#agro">Agro</a></li>
+            <li><a href="poles.html#digital">Digital</a></li>
+            <li><a href="poles.html#finance">Finance &amp; Consulting</a></li>
+            <li><a href="poles.html#academy">Academy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@vindoriq.group">contact@vindoriq.group</a></li>
+            <li><a href="contact.html">Formulaire de contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> VINDORIQ GROUP. Tous droits réservés.</span>
+        <span>Building Today. Shaping Tomorrow.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

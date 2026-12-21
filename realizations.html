@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos réalisations — VINDORIQ GROUP</title>
+  <meta name="description" content="Portfolio des réalisations de VINDORIQ GROUP. Les projets vérifiables du groupe seront publiés progressivement." />
+  <meta name="theme-color" content="#702C3B" />
+  <link rel="icon" href="assets/images/vindoriqlogo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/vindoriqlogo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { bordeaux: '#702C3B', 'bordeaux-deep': '#4C1D2A', stone: '#78716C', 'off-white': '#F5F2EA', ink: '#211D1E' }, fontFamily: { sans: ['Nunito', 'sans-serif'] } } },
+    };
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav__brand" aria-label="VINDORIQ GROUP — Accueil">
+          <img src="assets/images/vindoriqlogo.png" alt="VINDORIQ GROUP" class="nav__brand-logo" width="160" height="44" loading="eager" />
+        </a>
+        <ul class="nav__menu">
+          <li><a href="index.html" class="nav__link">Accueil</a></li>
+          <li><a href="about.html" class="nav__link">À propos</a></li>
+          <li><a href="poles.html" class="nav__link">Nos pôles</a></li>
+          <li><a href="realizations.html" class="nav__link">Nos réalisations</a></li>
+          <li><a href="innovation.html" class="nav__link">Innovation</a></li>
+          <li><a href="contact.html" class="nav__cta">Contact</a></li>
+        </ul>
+        <button class="nav__toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <button class="mobile-menu__close" aria-label="Fermer le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <div class="mobile-menu__logo">
+      <img src="assets/images/vindoriqlogo.png" alt="VINDORIQ GROUP" width="160" height="44" loading="lazy" />
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="index.html" class="mobile-menu__link">Accueil</a></li>
+      <li><a href="about.html" class="mobile-menu__link">À propos</a></li>
+      <li><a href="poles.html" class="mobile-menu__link">Nos pôles</a></li>
+      <li><a href="realizations.html" class="mobile-menu__link">Nos réalisations</a></li>
+      <li><a href="innovation.html" class="mobile-menu__link">Innovation</a></li>
+      <li><a href="contact.html" class="mobile-menu__link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero" style="min-height: 52vh;" aria-labelledby="page-title">
+      <div class="container">
+        <div class="hero__inner">
+          <p class="hero__kicker" data-aos="fade-up">Nos réalisations</p>
+          <h1 id="page-title" class="hero__title" data-aos="fade-up" data-aos-delay="100">Portfolio du groupe</h1>
+          <p class="hero__desc" data-aos="fade-up" data-aos-delay="150">
+            Les réalisations vérifiables de VINDORIQ GROUP seront publiées ici,
+            au fur et à mesure de leur finalisation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filters" data-aos="fade-up" role="group" aria-label="Filtrer les projets par pôle">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="technologies">Technologies</button>
+          <button class="filter-btn" data-filter="engineering">Engineering</button>
+          <button class="filter-btn" data-filter="industries">Industries</button>
+          <button class="filter-btn" data-filter="agro">Agro</button>
+          <button class="filter-btn" data-filter="digital">Digital</button>
+          <button class="filter-btn" data-filter="finance">Finance</button>
+          <button class="filter-btn" data-filter="academy">Academy</button>
+        </div>
+
+        <div class="empty-state" data-aos="fade-up">
+          <h3>Les projets arrivent bientôt</h3>
+          <p>
+            Aucune réalisation vérifiable n'est publiée pour le moment. VINDORIQ GROUP
+            privilégie la transparence : seuls les projets réellement réalisés seront
+            présentés ici, avec leur contexte, la solution apportée et les résultats
+            obtenus lorsqu'ils sont connus.
+          </p>
+          <a href="contact.html" class="btn btn--primary">Nous parler de votre projet</a>
+        </div>
+
+        <!--
+          MODÈLE POUR AJOUTER UN PROJET RÉEL :
+          Décommenter et dupliquer ce bloc. Adapter data-category, le tag, le titre,
+          le texte, et remplacer le placeholder .project-card__media par une image
+          optimisée (WebP) avec attribut alt descriptif.
+
+        <div class="grid-3 mt-48">
+          <article class="project-card" data-category="technologies">
+            <div class="project-card__media">Visuel du projet</div>
+            <div class="project-card__body">
+              <span class="project-card__tag">Technologies</span>
+              <h3 class="project-card__title">Nom du projet</h3>
+              <p class="project-card__text">Contexte, solution et résultat.</p>
+            </div>
+          </article>
+        </div>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/images/vindoriqlogo.png" alt="VINDORIQ GROUP" width="180" height="48" loading="lazy" />
+            <small>Building Today. Shaping Tomorrow.</small>
+          </div>
+          <p style="font-size:0.9rem;">Groupe multisectoriel camerounais en construction.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="about.html">À propos</a></li>
+            <li><a href="poles.html">Nos pôles</a></li>
+            <li><a href="realizations.html">Nos réalisations</a></li>
+            <li><a href="innovation.html">Innovation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Nos pôles</h4>
+          <ul>
+            <li><a href="poles.html#technologies">Technologies</a></li>
+            <li><a href="poles.html#engineering">Engineering</a></li>
+            <li><a href="poles.html#industries">Industries</a></li>
+            <li><a href="poles.html#agro">Agro</a></li>
+            <li><a href="poles.html#digital">Digital</a></li>
+            <li><a href="poles.html#finance">Finance &amp; Consulting</a></li>
+            <li><a href="poles.html#academy">Academy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:contact@vindoriq.group">contact@vindoriq.group</a></li>
+            <li><a href="contact.html">Formulaire de contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2025</span> VINDORIQ GROUP. Tous droits réservés.</span>
+        <span>Building Today. Shaping Tomorrow.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

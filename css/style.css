@@ -175,14 +175,13 @@ a { color: inherit; text-decoration: none; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(120,113,108,0.12);
+  background: #a14c5c;                 /* bordeaux clair — fond du logo */
+  color: whitesmoke;
+  border-bottom: 1px solid rgba(33,29,30,0.12);
   transition: var(--transition);
 }
 .site-header.scrolled {
-  box-shadow: 0 4px 24px rgba(33,29,30,0.06);
+  box-shadow: 0 4px 24px rgba(33,29,30,0.10);
 }
 .nav {
   display: flex;
@@ -197,7 +196,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 900;
   font-size: 1.25rem;
   letter-spacing: 0.02em;
-  color: var(--ink);
+  color: whitesmoke;
 }
 .nav__brand-logo {
   height: 44px;
@@ -214,6 +213,8 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
   line-height: 1;
 }
+
+/* Liens : texte foncé pour contraste sur fond bordeaux clair */
 .nav__menu {
   display: flex;
   align-items: center;
@@ -225,13 +226,13 @@ a { color: inherit; text-decoration: none; }
   padding: 10px 16px;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--ink);
+  color:whitesmoke;                   /* noir doux */
   border-radius: 4px;
   transition: var(--transition);
   position: relative;
 }
-.nav__link:hover { color: var(--bordeaux); }
-.nav__link.active { color: var(--bordeaux); }
+.nav__link:hover { color: var(--bordeaux-deep); }
+.nav__link.active { color: var(--bordeaux-deep); }
 .nav__link.active::after {
   content: '';
   position: absolute;
@@ -239,8 +240,10 @@ a { color: inherit; text-decoration: none; }
   left: 16px;
   right: 16px;
   height: 2px;
-  background: var(--bordeaux);
+  background: var(--bordeaux-deep);
 }
+
+/* CTA : bordeaux plein, texte blanc — contraste fort */
 .nav__cta {
   padding: 10px 24px;
   background: var(--bordeaux);
@@ -254,6 +257,8 @@ a { color: inherit; text-decoration: none; }
   background: var(--bordeaux-deep);
   transform: translateY(-2px);
 }
+
+/* Bouton menu mobile : icône foncée */
 .nav__toggle {
   display: none;
   background: none;
@@ -317,74 +322,149 @@ a { color: inherit; text-decoration: none; }
 .mobile-menu__link:hover,
 .mobile-menu__link.active { color: #E8B4BF; padding-left: 12px; }
 
-/* ---- Hero ---- */
+
+/* ---- Hero avec image de fond floutée ---- */
 .hero {
   position: relative;
   min-height: 88vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, var(--bordeaux-deep) 0%, var(--bordeaux) 60%, #8A3A4C 100%);
+  background-color: var(--bordeaux-deep);
   color: var(--white);
   overflow: hidden;
+  isolation: isolate;
 }
+
+/* Calque image : visible + léger flou */
+.hero__bg {
+  position: absolute;
+  inset: -8px;               /* déborde pour masquer les bords du flou */
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  object-fit: cover;
+  object-position: center;
+  filter: blur(2px) saturate(1.05) brightness(0.92);
+  transform: scale(1.03);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Voile bordeaux : plus dense à gauche (zone de texte), plus léger à droite */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(76, 29, 42, 0.88) 0%,
+      rgba(76, 29, 42, 0.70) 38%,
+      rgba(112, 44, 59, 0.42) 70%,
+      rgba(112, 44, 59, 0.30) 100%
+    );
+  z-index: 1;
   pointer-events: none;
 }
+
+/* Grille géométrique discrète + liseré bordeaux en bas */
 .hero::after {
   content: '';
   position: absolute;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.08);
-  top: -200px;
-  right: -200px;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  z-index: 2;
   pointer-events: none;
 }
+
 .hero__inner {
   position: relative;
-  z-index: 1;
-  padding: 80px 0;
-  max-width: 820px;
+  z-index: 3;
+  padding: 96px 0;
+  max-width: 760px;
 }
+
+/* Fin liseré bordeaux en bas du hero */
+.hero__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    var(--bordeaux) 0%,
+    #E8B4BF 50%,
+    var(--bordeaux) 100%
+  );
+}
+
+/* Badge / kicker */
 .hero__kicker {
-  color: #E8B4BF;
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F3D7DD;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin-bottom: 24px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
+.hero__kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E8B4BF;
+  box-shadow: 0 0 0 4px rgba(232,180,191,0.25);
+}
+
+/* Titre */
 .hero__title {
   color: var(--white);
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+  text-shadow: 0 2px 24px rgba(33,29,30,0.35);
 }
 .hero__title span { color: #E8B4BF; }
+
+/* Signature */
 .hero__signature {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
   font-weight: 700;
   font-style: italic;
-  color: var(--white);
+  color: #F3D7DD;
   margin-bottom: 20px;
+  letter-spacing: 0.01em;
 }
+
+/* Description */
 .hero__desc {
   font-size: 1.05rem;
-  color: rgba(255,255,255,0.82);
+  color: rgba(255,255,255,0.88);
   max-width: 600px;
   margin-bottom: 40px;
 }
+
+/* Actions */
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
 }
+
+
+
 
 /* ---- Cartes premium ---- */
 .card {
